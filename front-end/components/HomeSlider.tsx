@@ -50,31 +50,33 @@ export default function HomeSlider({
     return () => window.clearInterval(timer);
   }, [motionPreferenceKnown, paused, reducedMotion, slides.length]);
 
-  if (slides.length === 0) return null;
   const current = slides[index];
-  const displayedImage = (
+  const move = (offset: number) => {
+    setIndex((currentIndex) => (currentIndex + offset + slides.length) % slides.length);
+    setPaused(true);
+  };
+  const displayedImage = current ? (
     <PublicMediaFigure
       media={current.media}
       caption={current.caption}
       priority={index === 0}
       className="home-slider-image"
     />
+  ) : (
+    <div className="home-hero-arch-fallback" aria-hidden="true" />
   );
-  const move = (offset: number) => {
-    setIndex((currentIndex) => (currentIndex + offset + slides.length) % slides.length);
-    setPaused(true);
-  };
 
   return (
     <section
       className="home-slider-section"
       aria-label={t("homeSlider")}
-      aria-roledescription={t("carousel")}
+      aria-roledescription={slides.length > 0 ? t("carousel") : undefined}
     >
       <div
         className="container home-slider"
-        tabIndex={0}
+        tabIndex={slides.length > 0 ? 0 : undefined}
         onKeyDown={(event) => {
+          if (slides.length < 2) return;
           if (event.key === "ArrowLeft") {
             event.preventDefault();
             move(-1);
@@ -85,9 +87,9 @@ export default function HomeSlider({
         }}
       >
         <div className="home-slider-copy">
-          <span className="eyebrow">{eyebrow}</span>
-          <h1 className="display">{headline}</h1>
-          <p className="lede">{intro}</p>
+          <span className="eyebrow site-block-text">{eyebrow}</span>
+          <h1 className="display site-block-text">{headline}</h1>
+          <p className="lede site-block-text">{intro}</p>
           <div className="hero-actions">
             <Link className="btn btn-primary" href="/volunteer">
               {home("help")}
@@ -98,47 +100,42 @@ export default function HomeSlider({
           </div>
         </div>
         <div className="home-slider-stage">
-          <div className="home-slider-content">
-            <div aria-live="polite" aria-atomic="true">
-              {current.link ? (
-                <Link href={current.link} className="home-slider-link">
-                  {displayedImage}
-                </Link>
-              ) : (
-                displayedImage
-              )}
+          <div
+            className="home-slider-content"
+            aria-live={slides.length > 0 ? "polite" : "off"}
+            aria-atomic="true"
+          >
+            {current && current.link ? (
+              <Link href={current.link} className="home-slider-link">
+                {displayedImage}
+              </Link>
+            ) : (
+              displayedImage
+            )}
+            {current && (
               <p className="visually-hidden">
                 {t("slidePosition", { current: index + 1, total: slides.length })}
               </p>
+            )}
+          </div>
+          {slides.length > 1 && (
+            <div className="home-slider-controls">
+              <button type="button" className="btn btn-outline btn-small" onClick={() => move(-1)}>
+                {t("previousSlide")}
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-small"
+                onClick={() => setPaused((value) => !value)}
+                aria-pressed={paused || reducedMotion}
+              >
+                {reducedMotion ? t("motionPaused") : paused ? t("resumeSlides") : t("pauseSlides")}
+              </button>
+              <button type="button" className="btn btn-outline btn-small" onClick={() => move(1)}>
+                {t("nextSlide")}
+              </button>
             </div>
-          </div>
-          <div className="home-slider-controls">
-            <button
-              type="button"
-              className="btn btn-outline btn-small"
-              onClick={() => move(-1)}
-              disabled={slides.length < 2}
-            >
-              {t("previousSlide")}
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-small"
-              onClick={() => setPaused((value) => !value)}
-              aria-pressed={paused || reducedMotion}
-              disabled={slides.length < 2}
-            >
-              {reducedMotion ? t("motionPaused") : paused ? t("resumeSlides") : t("pauseSlides")}
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-small"
-              onClick={() => move(1)}
-              disabled={slides.length < 2}
-            >
-              {t("nextSlide")}
-            </button>
-          </div>
+          )}
         </div>
       </div>
     </section>
