@@ -110,7 +110,7 @@ export default function VolunteersPage() {
               <p>{item.email}</p>
               <p>{t("recordedHourCount", { count: item.total_hours || 0 })}</p>
               <button
-                className="btn btn-sun btn-small"
+                className="btn btn-highlight btn-small"
                 onClick={() => {
                   setSelected(item);
                   setFormDirty(false);

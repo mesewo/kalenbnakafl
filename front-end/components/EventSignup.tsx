@@ -42,7 +42,7 @@ export default function EventSignup({ event }: { event: EventItem }) {
   if (!user || isLoading)
     return (
       <Link
-        className="btn btn-sun btn-small"
+        className="btn btn-highlight btn-small"
         href={`/auth/login?next=${encodeURIComponent(`/${locale}/events`)}`}
       >
         {t("login")}
@@ -55,7 +55,7 @@ export default function EventSignup({ event }: { event: EventItem }) {
           {common("serverWaking")}
         </p>
       )}
-      <button className="btn btn-sun btn-small" onClick={() => void toggle()} disabled={busy}>
+      <button className="btn btn-highlight btn-small" onClick={() => void toggle()} disabled={busy}>
         {busy ? t("saving") : signed ? t("cancel") : t("signup")}
       </button>
       {error && (

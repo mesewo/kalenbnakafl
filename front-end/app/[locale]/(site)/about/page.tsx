@@ -55,7 +55,7 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <section className="section" style={{ background: "var(--cream)" }}>
+      <section className="section" style={{ background: "var(--lime-plaster)" }}>
         <div className="container">
           <div className="section-head">
             <div>

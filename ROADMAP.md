@@ -1,6 +1,7 @@
 ### Current state / next step
-
 - **Visual system:** Tailwind v4 tokens, persisted light/dark mode, responsive public/dashboard layouts, Amharic font stacks and line-height, and 32 linked before/after screenshots are present.
+- **Design foundation:** The public/dashboard foundation uses the Gondar stone light/dark palette, self-hosted Noto font configuration, 6px controls, 10px cards, plain eyebrows, and reduced decorative gradients/shadows/hover lift.
+- **Header and footer:** The public header has the six primary destinations plus a clear Volunteer action, switches to a full-width keyboard-dismissable menu at 1200px for crowded bilingual layouts, and the footer uses plain basalt styling with organization, location, page, email, and phone details.
 - **Public fallback polish:** Localized public error and not-found screens use the shared state-screen treatment without changing message keys.
 - **Verified:** Frontend lint, TypeScript, formatting, i18n catalog validation, unit tests (7), build, and focused visual Playwright tests (2) pass; Go vet, tests, and sqlc diff pass.
 - **Outstanding:** `gofmt -l .` reports existing formatting differences; Lighthouse and Compose-backed E2E were not verified (Docker unavailable; npm reports `ECOMPROMISED` when resolving Lighthouse).
