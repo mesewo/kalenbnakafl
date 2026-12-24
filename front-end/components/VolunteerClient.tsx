@@ -67,16 +67,15 @@ export default function VolunteerClient() {
     : "";
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading">
         <div className="container">
-          <span className="eyebrow">{t("eyebrow")}</span>
           <h1>{t("title")}</h1>
           <p>{t("intro")}</p>
         </div>
       </section>
       <section className="section">
-        <div className="container grid-2">
-          <div>
+        <div className="container volunteer-layout">
+          <div className="volunteer-main">
             <span className="eyebrow">{t("ways")}</span>
             <h2 className="display">{t("help")}</h2>
             <p className="lede">{t("description")}</p>
@@ -153,28 +152,20 @@ export default function VolunteerClient() {
               </form>
             )}
           </div>
-          <div className="grid-3 volunteer-values-grid">
-            <article className="card card-accent">
+          <div className="volunteer-values-grid">
+            <article>
               <h3>{t("show")}</h3>
               <p>{t("showText")}</p>
             </article>
-            <article className="card card-accent">
+            <article>
               <h3>{t("share")}</h3>
               <p>{t("shareText")}</p>
             </article>
-            <article className="card card-accent">
+            <article>
               <h3>{t("conversation")}</h3>
               <p>{t("conversationText")}</p>
             </article>
           </div>
-        </div>
-      </section>
-      <section className="cta-band section">
-        <div className="container cta-row">
-          <h2>{t("cta")}</h2>
-          <Link href="/contact" className="btn btn-primary">
-            {t("contact")}
-          </Link>
         </div>
       </section>
     </main>

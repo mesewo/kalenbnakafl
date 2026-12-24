@@ -7,6 +7,9 @@
 - **Home redesign:** The public home now uses a text-and-arch hero, date-first events, plain three-column work, a large/small news layout, and a compact closing invitation.
 - **Home verification:** Frontend lint, TypeScript, i18n, format, and unit checks pass; the production build compiled and passed page generation, then stopped on the repository's Next.js security-version fatal check.
 - **Home next step:** Review the Next.js security upgrade separately, then run the visual/Playwright home checks and mobile overflow review.
+- **Public interior redesign:** About, events, event detail, news, article, volunteer, and contact now use simple public headings and consistent plain layouts.
+- **Interior verification:** Frontend lint, TypeScript, i18n, format, and 7 unit tests pass; Next.js compiled and generated routes before stopping on the repository security-version gate.
+- **Interior next step:** Resolve the Next.js security upgrade, run visual/mobile Playwright checks, and verify loading/error/not-found states at 360px.
 
 **Rhythm:** each phase = 1–3 focused sessions (≈2–4 h each) with Gemini. Finish a phase's _Exit criteria_ before starting the next. Total ≈ 3–4 weeks part-time.
 **Minimum credible version** if time is short: Phases 0 → 1 → 2 (CRUD only) → 4 (public pages + fix styling) → 5 (CI + core tests) → 6 → 8. Phases 3 and 7 are what push it from "good" to "senior".

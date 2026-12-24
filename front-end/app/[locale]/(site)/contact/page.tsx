@@ -30,25 +30,24 @@ export default async function ContactPage({ params }: Props) {
   const validPhone = /^\+?[0-9][0-9 .()\-]{5,24}$/.test(phone);
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading">
         <div className="container">
-          <span className="eyebrow">{block("hero_eyebrow", "eyebrow")}</span>
           <h1>{block("hero_title", "title")}</h1>
           <p className="site-block-text">{block("hero_intro", "intro")}</p>
         </div>
       </section>
       <section className="section">
-        <div className="container grid-2">
+        <div className="container public-contact-layout">
           <ContactForm
             eyebrow={block("form_eyebrow", "say")}
             title={block("form_title", "formTitle")}
             helpText={block("form_help", "help")}
           />
-          <div>
+          <aside className="public-contact-details">
             <span className="eyebrow site-block-text">{block("expect_eyebrow", "expect")}</span>
             <h2 className="display site-block-text">{block("reply_title", "reply")}</h2>
             <p className="lede site-block-text">{block("reply_text", "replyText")}</p>
-            <div className="card card-accent">
+            <div className="public-contact-info">
               <h3 className="site-block-text">{block("email_heading", "email")}</h3>
               <p className="site-block-text">{block("email_invite", "emailText")}</p>
               {emailAddress && (
@@ -77,7 +76,7 @@ export default async function ContactPage({ params }: Props) {
                 </p>
               )}
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </main>

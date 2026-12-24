@@ -33,9 +33,8 @@ export default async function AboutPage({ params }: Props) {
   ).filter((item): item is { id: number; caption: string; media: MediaItem } => item !== null);
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading">
         <div className="container">
-          <span className="eyebrow site-block-text">{block("hero_eyebrow", "eyebrow")}</span>
           <h1 className="site-block-text">{block("hero_title", "title")}</h1>
           <p className="site-block-text">{block("hero_intro", "intro")}</p>
         </div>

@@ -38,9 +38,9 @@ export default async function BlogPostPage({ params }: Props) {
   const common = await getTranslations({ locale, namespace: "common" });
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading article-heading">
         <div className="container">
-          <Link className="eyebrow" href="/blog">
+          <Link className="text-link" href="/blog">
             {t("back")}
           </Link>
           <h1>{post.title}</h1>
@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
       <article className="section">
-        <div className="container" style={{ maxWidth: "52rem" }}>
+        <div className="container article-reading-column">
           <PostBody content={post.content} locale={locale} coverMediaID={post.cover_media_id} />
         </div>
       </article>

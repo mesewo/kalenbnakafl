@@ -42,14 +42,15 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading">
         <div className="container">
-          <Link className="eyebrow" href="/events">
+          <Link className="text-link" href="/events">
             {t("back")}
           </Link>
-          <p className="eyebrow">{formatDate(event.event_date, true, locale)}</p>
+          <time dateTime={event.event_date}>{formatDate(event.event_date, true, locale)}</time>
           <h1>{event.title}</h1>
           {event.fallback && <p className="meta">{common("fallback")}</p>}
+          {event.location && <p className="public-detail-location">{event.location}</p>}
         </div>
       </section>
       <article className="section">
@@ -59,9 +60,8 @@ export default async function EventDetailPage({ params }: Props) {
             locale={locale}
             className="public-media-cover"
           />
-          <div className="lede" style={{ whiteSpace: "pre-wrap" }}>
+          <div className="public-detail-copy" style={{ whiteSpace: "pre-wrap" }}>
             <p>{event.description}</p>
-            {event.location && <p className="meta">{event.location}</p>}
             <EventSignup event={event} />
           </div>
         </div>
