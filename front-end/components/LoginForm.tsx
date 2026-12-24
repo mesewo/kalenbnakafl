@@ -68,12 +68,12 @@ export default function LoginPage() {
               required
               autoComplete="current-password"
             />
+            {error && (
+              <p className="field-error auth-field-error" role="alert">
+                {error}
+              </p>
+            )}
           </div>
-          {error && (
-            <div className="status status-error auth-form-error" role="alert">
-              {error}
-            </div>
-          )}
           <button className="btn btn-primary auth-form-submit" disabled={submitting}>
             {submitting ? t("logging") : t("login")}
           </button>

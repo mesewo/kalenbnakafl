@@ -12,11 +12,11 @@ export default function AuthCard({
   const t = useTranslations("common");
   return (
     <div className="auth-wrap">
-      <div className="auth-card form-card">
+      <div className="auth-card">
         <span className="eyebrow">{eyebrow || t("communityAccess")}</span>
         <h1 className="display auth-card-title">{title}</h1>
         {children}
-        <p className="meta auth-back-link">
+        <p className="auth-back-link">
           <Link href="/">{t("back")}</Link>
         </p>
       </div>

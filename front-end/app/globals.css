@@ -674,11 +674,13 @@ button {
   min-height: calc(100vh - 150px);
   display: grid;
   place-items: center;
-  padding: 4rem 1rem;
-  background: var(--lime-plaster);
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
+  background: var(--background);
 }
 .auth-card {
-  width: min(520px, 100%);
+  width: min(26rem, 100%);
+  min-width: 0;
+  padding: 0;
 }
 /* Site footer */
 .site-footer {
@@ -1144,16 +1146,42 @@ button {
   border-top: 1px solid var(--border);
 }
 .auth-card-title {
-  font-size: clamp(2.4rem, 7vw, 4rem);
+  margin: 0.5rem 0 2rem;
+  font-size: clamp(2.35rem, 8vw, 3.5rem);
+  line-height: 1;
+}
+.auth-card form {
+  display: grid;
+  gap: 1.1rem;
+}
+.auth-card .field {
+  gap: 0.45rem;
+  margin: 0;
+}
+.auth-card .field input {
+  width: 100%;
+}
+.auth-card .auth-field-error {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 .auth-back-link {
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .auth-secondary {
-  margin-top: 1.25rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 .auth-secondary-link {
+  color: var(--primary);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .auth-form-error,
 .contact-form-status {
