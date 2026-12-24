@@ -1,12 +1,9 @@
 ### Current state / next step
-- **Visual system:** Tailwind v4 tokens, persisted light/dark mode, responsive public/dashboard layouts, Amharic font stacks and line-height, and 32 linked before/after screenshots are present.
-- **Design foundation:** The public/dashboard foundation uses the Gondar stone light/dark palette, self-hosted Noto font configuration, 6px controls, 10px cards, plain eyebrows, and reduced decorative gradients/shadows/hover lift.
-- **Header and footer:** The public header has the six primary destinations plus a clear Volunteer action, switches to a full-width keyboard-dismissable menu at 1200px for crowded bilingual layouts, and the footer uses plain basalt styling with organization, location, page, email, and phone details.
-- **Go image vulnerabilities:** Updated the API toolchain to Go 1.27.5 and `golang.org/x/net` to v0.64.0, the fixed versions reported by Trivy; local Go verification is blocked because this machine cannot resolve `go.dev`.
-- **Public fallback polish:** Localized public error and not-found screens use the shared state-screen treatment without changing message keys.
-- **Verified:** Frontend lint, TypeScript, formatting, i18n catalog validation, unit tests (7), build, and focused visual Playwright tests (2) pass; Go vet, tests, and sqlc diff pass.
-- **Outstanding:** `gofmt -l .` reports existing formatting differences; Lighthouse and Compose-backed E2E were not verified (Docker unavailable; npm reports `ECOMPROMISED` when resolving Lighthouse).
-- **Next step:** Resolve the local verification-tooling blockers, then measure Lighthouse mobile performance for Home, Blog, and Events and rerun Compose E2E.
+- **Design system:** The Gondar stone light/dark palette, Noto font configuration, responsive layouts, Amharic typography, and 32 linked before/after screenshots are present.
+- **Header and footer:** The six-link public header has a Volunteer action and bilingual responsive menu; the basalt footer includes organization, location, page, email, and phone details.
+- **Go security:** API Go version is 1.27.5 with `x/net` v0.64.0; `go mod tidy` synchronized dependencies, and the Docker builder now uses the published `golang:1.27.5-alpine3.24` tag.
+- **Verified:** Go tidy check, build, vet, tests, Goose tool, sqlc diff, and govulncheck pass locally (host toolchain Go 1.27.0); frontend lint, TypeScript, format, i18n validation, tests, build, and focused visual tests pass.
+- **Next step:** Verify the pinned Go toolchain, image build, and migrations in CI/Docker; then address existing gofmt differences and measure mobile Lighthouse performance.
 
 **Rhythm:** each phase = 1–3 focused sessions (≈2–4 h each) with Gemini. Finish a phase's _Exit criteria_ before starting the next. Total ≈ 3–4 weeks part-time.
 **Minimum credible version** if time is short: Phases 0 → 1 → 2 (CRUD only) → 4 (public pages + fix styling) → 5 (CI + core tests) → 6 → 8. Phases 3 and 7 are what push it from "good" to "senior".
