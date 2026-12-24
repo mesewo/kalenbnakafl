@@ -4,6 +4,9 @@
 - **Go security:** API Go version is 1.27.5 with `x/net` v0.64.0; `go mod tidy` synchronized dependencies, and the Docker builder now uses the published `golang:1.27.5-alpine3.24` tag.
 - **Verified:** Go tidy check, build, vet, tests, Goose tool, sqlc diff, and govulncheck pass locally (host toolchain Go 1.27.0); frontend lint, TypeScript, format, i18n validation, tests, build, and focused visual tests pass.
 - **Next step:** Verify the pinned Go toolchain, image build, and migrations in CI/Docker; then address existing gofmt differences and measure mobile Lighthouse performance.
+- **Home redesign:** The public home now uses a text-and-arch hero, date-first events, plain three-column work, a large/small news layout, and a compact closing invitation.
+- **Home verification:** Frontend lint, TypeScript, i18n, format, and unit checks pass; the production build compiled and passed page generation, then stopped on the repository's Next.js security-version fatal check.
+- **Home next step:** Review the Next.js security upgrade separately, then run the visual/Playwright home checks and mobile overflow review.
 
 **Rhythm:** each phase = 1–3 focused sessions (≈2–4 h each) with Gemini. Finish a phase's _Exit criteria_ before starting the next. Total ≈ 3–4 weeks part-time.
 **Minimum credible version** if time is short: Phases 0 → 1 → 2 (CRUD only) → 4 (public pages + fix styling) → 5 (CI + core tests) → 6 → 8. Phases 3 and 7 are what push it from "good" to "senior".

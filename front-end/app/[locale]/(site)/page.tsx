@@ -30,7 +30,7 @@ export default async function HomePage({ params }: Props) {
   const common = await getTranslations("common");
   const [posts, events, homeSlides, content] = await Promise.all([
     fetchOptionalSiteContent<PageResponse<Post>>("/posts?limit=2", locale),
-    fetchOptionalSiteContent<PageResponse<EventItem>>("/events?upcoming=true&limit=2", locale),
+    fetchOptionalSiteContent<PageResponse<EventItem>>("/events?upcoming=true&limit=3", locale),
     fetchOptionalSiteContent<{ items: HomeSlide[] }>("/site/home-slides", locale),
     fetchOptionalSiteContent<{ items: SiteBlock[] }>("/site/blocks?page=home", locale),
   ]);
@@ -44,155 +44,135 @@ export default async function HomePage({ params }: Props) {
       }),
     )
   ).filter((slide): slide is HomeSliderItem => slide !== null);
+
+  const news = posts?.items ?? [];
+  const upcomingEvents = events?.items ?? [];
+
   return (
-    <>
-      <main id="main-content">
-        {slides.length > 0 && (
-          <HomeSlider
-            slides={slides}
-            eyebrow={block("hero_eyebrow", "eyebrow")}
-            headline={block("hero_title", "title")}
-            intro={block("hero_intro", "intro")}
-          />
-        )}
-        {slides.length === 0 && (
-          <section className="hero">
-            <div className="container hero-grid">
-              <div>
-                <span className="eyebrow site-block-text">{block("hero_eyebrow", "eyebrow")}</span>
-                <h1 className="display site-block-text">{block("hero_title", "title")}</h1>
-                <p className="lede site-block-text">{block("hero_intro", "intro")}</p>
-                <div className="hero-actions">
-                  <Link className="btn btn-primary" href="/volunteer">
-                    {t("help")}
-                  </Link>
-                  <Link className="btn btn-outline" href="/events">
-                    {t("upcoming")}
-                  </Link>
-                </div>
-              </div>
-              <div className="hero-card">
-                <span className="eyebrow hero-card-eyebrow site-block-text">
-                  {block("hero_shared", "shared")}
-                </span>
-                <h2 className="site-block-text">{block("hero_thrive", "thrive")}</h2>
-                <div className="hero-note">
-                  <strong className="site-block-text">{block("hero_one", "one")}</strong>
-                  <span className="site-block-text">{block("hero_one_text", "oneText")}</span>
-                </div>
-              </div>
+    <main id="main-content">
+      <HomeSlider
+        slides={slides}
+        eyebrow={block("hero_eyebrow", "eyebrow")}
+        headline={block("hero_title", "title")}
+        intro={block("hero_intro", "intro")}
+      />
+
+      <section className="section home-events">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow site-block-text">{block("coming_eyebrow", "coming")}</span>
+              <h2 className="site-block-text">{block("coming_title", "join")}</h2>
             </div>
-          </section>
-        )}
-        <section className="section">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <span className="eyebrow site-block-text">{block("how_eyebrow", "how")}</span>
-                <h2 className="site-block-text">{block("how_title", "useful")}</h2>
-              </div>
-              <p className="site-block-text">{block("how_intro", "howText")}</p>
-            </div>
-            <div className="grid-3">
-              {(["connect", "learn", "act"] as const).map((key, index) => (
-                <article className="card card-accent scroll-reveal" key={key}>
-                  <div className="icon-box">{String(index + 1).padStart(2, "0")}</div>
-                  <h3 className="site-block-text">{block(`${key}_title`, key)}</h3>
-                  <p className="site-block-text">{block(`${key}_text`, `${key}Text`)}</p>
+            <Link className="text-link" href="/events">
+              {t("allEvents")}
+            </Link>
+          </div>
+          {upcomingEvents.length > 0 ? (
+            <div className="home-event-list">
+              {upcomingEvents.map((event) => (
+                <article className="home-event-row" key={event.id}>
+                  <time className="home-event-date" dateTime={event.event_date}>
+                    {formatDate(event.event_date, true, locale)}
+                  </time>
+                  <div className="home-event-copy">
+                    <h3>{event.title}</h3>
+                    {event.fallback && <small>{common("fallback")}</small>}
+                    <p>{excerpt(event.description, 130)}</p>
+                  </div>
+                  <Link className="text-link" href={`/events/${event.id}`}>
+                    {t("ask")}
+                  </Link>
                 </article>
               ))}
             </div>
+          ) : (
+            <p className="compact-empty site-block-text">
+              {block("no_events_text", "noEvents")} <Link href="/contact">{t("message")}</Link>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="section home-work">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow site-block-text">{block("how_eyebrow", "how")}</span>
+              <h2 className="site-block-text">{block("how_title", "useful")}</h2>
+            </div>
+            <p className="site-block-text">{block("how_intro", "howText")}</p>
           </div>
-        </section>
-        <section className="stats-band">
-          <div className="container stats-grid">
+          <div className="home-work-columns">
+            {(["connect", "learn", "act"] as const).map((key) => (
+              <article key={key}>
+                <h3 className="site-block-text">{block(`${key}_title`, key)}</h3>
+                <p className="site-block-text">{block(`${key}_text`, `${key}Text`)}</p>
+              </article>
+            ))}
+          </div>
+          <ul className="home-principles" aria-label={t("principles")}>
             {[
               block("stat_people", "people"),
               block("stat_ways", "ways"),
               block("stat_ideas", "ideas"),
               block("stat_progress", "progress"),
-            ].map((label, index) => (
-              <div className="stat" key={label}>
-                <strong>{["01", "03", "∞", "→"][index]}</strong>
-                <span>{label}</span>
-              </div>
+            ].map((label) => (
+              <li key={label}>{label}</li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section home-news">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow site-block-text">{block("stories_eyebrow", "stories")}</span>
+              <h2 className="site-block-text">{block("stories_title", "storiesTitle")}</h2>
+            </div>
+            <Link className="text-link" href="/blog">
+              {t("allNews")}
+            </Link>
           </div>
-        </section>
-        <section className="section">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <span className="eyebrow site-block-text">{block("coming_eyebrow", "coming")}</span>
-                <h2 className="site-block-text">{block("coming_title", "join")}</h2>
-              </div>
-              <Link className="btn btn-outline" href="/events">
-                {t("allEvents")}
-              </Link>
-            </div>
-            <div className="grid-2">
-              {(events?.items ?? []).map((event) => (
-                <article className="card scroll-reveal" key={event.id}>
-                  <span className="meta">{formatDate(event.event_date, true, locale)}</span>
-                  <h3>{event.title}</h3>
-                  {event.fallback && <small>{common("fallback")}</small>}
-                  <p>{excerpt(event.description, 130)}</p>
-                  <Link className="btn btn-highlight btn-small" href="/contact">
-                    {t("ask")}
-                  </Link>
-                </article>
-              ))}
-              {(!events || events.items.length === 0) && (
-                <div className="empty-state">
-                  <span className="site-block-text">{block("no_events_text", "noEvents")}</span>{" "}
-                  <Link href="/contact">{t("message")}</Link>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-        <section className="section section-compact-top">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <span className="eyebrow site-block-text">
-                  {block("stories_eyebrow", "stories")}
-                </span>
-                <h2 className="site-block-text">{block("stories_title", "storiesTitle")}</h2>
-              </div>
-              <Link className="btn btn-outline" href="/blog">
-                {t("allNews")}
-              </Link>
-            </div>
-            <div className="grid-2">
-              {(posts?.items ?? []).map((post) => (
-                <article className="card scroll-reveal" key={post.id}>
+          {news.length > 0 ? (
+            <div className="home-news-grid">
+              {news.map((post, index) => (
+                <article
+                  className={index === 0 ? "home-story home-story-large" : "home-story"}
+                  key={post.id}
+                >
                   <span className="meta">{t("communityNote")}</span>
                   <h3>{post.title}</h3>
                   {post.fallback && <small>{common("fallback")}</small>}
-                  <p>{excerpt(post.content, 160)}</p>
-                  <Link href={`/blog/${post.slug}`} className="meta">
+                  <p>{excerpt(post.content, index === 0 ? 220 : 140)}</p>
+                  <Link href={`/blog/${post.slug}`} className="text-link">
                     {t("readStory")}
                   </Link>
                 </article>
               ))}
-              {(!posts || posts.items.length === 0) && (
-                <div className="empty-state site-block-text">
-                  {block("no_posts_text", "noPosts")}
-                </div>
-              )}
             </div>
-          </div>
-        </section>
-        <section className="cta-band section">
-          <div className="container cta-row">
-            <h2 className="site-block-text">{block("cta_title", "cta")}</h2>
-            <Link href="/contact" className="btn btn-primary">
+          ) : (
+            <p className="compact-empty site-block-text">
+              {block("no_posts_text", "noPosts")} <Link href="/blog">{t("allNews")}</Link>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="section home-invitation">
+        <div className="container">
+          <h2 className="site-block-text">{block("cta_title", "cta")}</h2>
+          <div className="hero-actions">
+            <Link href="/volunteer" className="btn btn-primary">
+              {t("help")}
+            </Link>
+            <Link href="/contact" className="btn btn-outline">
               {t("conversation")}
             </Link>
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   );
 }
