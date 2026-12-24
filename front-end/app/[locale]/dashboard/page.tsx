@@ -68,17 +68,6 @@ export default function DashboardPage() {
     },
   });
   const data = overviewQuery.data;
-  const headline = admin
-    ? t("adminHeadline")
-    : user?.role === "editor"
-      ? t("editorHeadline")
-      : t("memberHeadline");
-  const description = admin
-    ? t("adminDescription")
-    : user?.role === "editor"
-      ? t("editorDescription")
-      : t("memberDescription");
-
   const stats = [
     ...(content
       ? [
@@ -174,16 +163,6 @@ export default function DashboardPage() {
         eyebrow={t("homeEyebrow")}
         title={t("greeting", { name: user?.name?.split(" ")[0] || "" })}
       />
-      <div className="card dashboard-intro-card">
-        <div>
-          <span className="eyebrow">{common("brand")}</span>
-          <h2>{headline}</h2>
-          <p>{description}</p>
-        </div>
-        <span className="dashboard-intro-mark" aria-hidden="true">
-          <Icon name="branding" />
-        </span>
-      </div>
       {overviewQuery.isError && (
         <div className="status status-error dashboard-status" role="alert">
           {overviewQuery.error instanceof Error ? overviewQuery.error.message : common("error")}
@@ -193,7 +172,10 @@ export default function DashboardPage() {
         </div>
       )}
       {stats.length > 0 && (
-        <section className="dashboard-overview-section" aria-label={t("overview")}>
+        <section className="dashboard-overview-section" aria-label={t("needsAttention")}>
+          <div className="dashboard-section-heading">
+            <h2>{t("needsAttention")}</h2>
+          </div>
           <div className="dashboard-metrics-grid">
             {stats.map((stat) => (
               <Link className="card dashboard-metric-card" href={stat.href} key={stat.label}>
