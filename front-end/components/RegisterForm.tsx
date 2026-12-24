@@ -71,11 +71,16 @@ export default function RegisterPage() {
             autoComplete="new-password"
           />
           <small>{t("passwordRule")}</small>
+          {error === t("shortPassword") && (
+            <p className="field-error auth-field-error" role="alert">
+              {error}
+            </p>
+          )}
         </div>
-        {error && (
-          <div className="status status-error auth-form-error" role="alert">
+        {error && error !== t("shortPassword") && (
+          <p className="field-error auth-field-error auth-form-error" role="alert">
             {error}
-          </div>
+          </p>
         )}
         <button className="btn btn-primary auth-form-submit" disabled={loading}>
           {loading ? t("creating") : t("register")}
