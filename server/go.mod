@@ -1,6 +1,6 @@
 module kalenbnakafl
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/HugoSmits86/nativewebp v1.3.0
@@ -119,7 +119,7 @@ require (
 	go.uber.org/zap v1.27.0 // indirect
 	golang.org/x/arch v0.20.0 // indirect
 	golang.org/x/exp v0.0.0-20250506013437-ce4c2cf36ca6 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.24.0 // indirect
 	golang.org/x/sys v0.49.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
