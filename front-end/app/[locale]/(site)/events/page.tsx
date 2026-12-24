@@ -27,9 +27,8 @@ export default async function EventsPage({ params, searchParams }: Props) {
   const pages = Math.max(1, Math.ceil((result?.total ?? 0) / (result?.limit || 10)));
   return (
     <main id="main-content">
-      <section className="page-hero">
+      <section className="public-page-heading">
         <div className="container">
-          <span className="eyebrow">{t("eyebrow")}</span>
           <h1>{t("title")}</h1>
           <p>{t("intro")}</p>
         </div>
@@ -45,25 +44,30 @@ export default async function EventsPage({ params, searchParams }: Props) {
               {t("empty")} <Link href="/contact">{t("ask")}</Link>
             </div>
           ) : (
-            <div className="grid-2">
+            <div className="public-event-list">
               {result.items.map((event) => (
-                <article className="card scroll-reveal" key={event.id}>
+                <article className="public-event-row" key={event.id}>
+                  <time dateTime={event.event_date}>
+                    {formatDate(event.event_date, true, locale)}
+                  </time>
                   <PublicMediaImage
                     mediaID={event.cover_media_id}
                     locale={locale}
-                    className="public-media-card"
+                    className="public-event-row-media"
                   />
-                  <span className="eyebrow">{formatDate(event.event_date, true, locale)}</span>
-                  <h2>
-                    <Link href={`/events/${event.id}`}>{event.title}</Link>
-                  </h2>
-                  {event.fallback && <small>{common("fallback")}</small>}
-                  <p>{event.description}</p>
-                  {event.location && <p className="meta">{event.location}</p>}
-                  <Link className="meta" href={`/events/${event.id}`}>
-                    {t("details")}
-                  </Link>
-                  <EventSignup event={event} />
+                  <div className="public-event-copy">
+                    <h2>
+                      <Link href={`/events/${event.id}`}>{event.title}</Link>
+                    </h2>
+                    {event.fallback && <small>{common("fallback")}</small>}
+                    {event.location && <p>{event.location}</p>}
+                  </div>
+                  <div className="public-event-action">
+                    <Link className="text-link" href={`/events/${event.id}`}>
+                      {t("details")}
+                    </Link>
+                    <EventSignup event={event} />
+                  </div>
                 </article>
               ))}
             </div>
