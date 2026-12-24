@@ -51,11 +51,11 @@ test("admin content and public bilingual flows", async ({ page }, testInfo) => {
     page.getByRole("heading", { name: postTitle }),
     publicFreshnessDeadline - Date.now(),
   );
-  const enPostCard = page.locator("article.card").filter({ hasText: postTitle });
+  const enPostCard = page.locator("article.public-news-row").filter({ hasText: postTitle });
   await enPostCard.getByRole("link", { name: "Read the full note →" }).click();
   await expect(page.getByText(`English body ${suffix}`)).toBeVisible();
   await waitForPublicContent(page, "/am/blog", page.getByRole("heading", { name: amPostTitle }));
-  const amPostCard = page.locator("article.card").filter({ hasText: amPostTitle });
+  const amPostCard = page.locator("article.public-news-row").filter({ hasText: amPostTitle });
   await amPostCard.getByRole("link", { name: "ሙሉ ታሪኩን ያንብቡ →" }).click();
   await expect(page).toHaveURL(/\/am\/blog\//);
   await expect(page.locator(".post-body-content")).toHaveText(`የአማርኛ ይዘት ${suffix}`, {
@@ -165,7 +165,7 @@ test("admin content and public bilingual flows", async ({ page }, testInfo) => {
   let eventRow = page.getByRole("row").filter({ hasText: eventTitle });
   await expect(eventRow).toBeVisible();
   await waitForPublicContent(page, "/am/events", page.getByRole("heading", { name: amEventTitle }));
-  const eventCard = page.locator("article.card").filter({ hasText: amEventTitle });
+  const eventCard = page.locator("article.public-event-row").filter({ hasText: amEventTitle });
   const ethiopianDate = await page.evaluate(
     (date) =>
       new Intl.DateTimeFormat("am-ET-u-ca-ethiopic", {
@@ -175,7 +175,7 @@ test("admin content and public bilingual flows", async ({ page }, testInfo) => {
       }).format(new Date(date)),
     new Date(eventStart).toISOString(),
   );
-  await expect(eventCard.locator(".eyebrow")).toHaveText(ethiopianDate);
+  await expect(eventCard.locator("time")).toHaveText(ethiopianDate);
   await expect(page.locator("html")).toHaveAttribute("lang", "am");
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 900 });

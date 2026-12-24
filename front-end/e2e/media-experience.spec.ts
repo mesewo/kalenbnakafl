@@ -101,7 +101,7 @@ test("admin uploads, uses, and protects a bilingual cover image", async ({ page 
   await postRow.getByRole("button", { name: "Publish" }).click();
   await expect(postRow).toContainText("Published");
   await waitForPublicContent(page, "/en/blog", page.getByRole("heading", { name: postTitle }));
-  const postCard = page.locator("article.card").filter({ hasText: postTitle });
+  const postCard = page.locator("article.public-news-row").filter({ hasText: postTitle });
   await expect(postCard.getByRole("img", { name: englishAlt })).toBeVisible();
   await postCard.getByRole("link", { name: "Read the full note →" }).click();
   await expect(page.getByRole("heading", { name: postTitle })).toBeVisible({ timeout: 30_000 });
@@ -112,7 +112,9 @@ test("admin uploads, uses, and protects a bilingual cover image", async ({ page 
     "/am/blog",
     page.getByRole("heading", { name: amharicPostTitle }),
   );
-  const amharicPostCard = page.locator("article.card").filter({ hasText: amharicPostTitle });
+  const amharicPostCard = page
+    .locator("article.public-news-row")
+    .filter({ hasText: amharicPostTitle });
   await expect(amharicPostCard.getByRole("img", { name: amharicAlt })).toBeVisible();
   await amharicPostCard.getByRole("link", { name: "ሙሉ ታሪኩን ያንብቡ →" }).click();
   await expect(page.getByRole("img", { name: amharicAlt })).toBeVisible();
@@ -137,7 +139,7 @@ test("admin uploads, uses, and protects a bilingual cover image", async ({ page 
   const eventRow = page.getByRole("row").filter({ hasText: eventTitle });
   await expect(eventRow).toBeVisible();
   await waitForPublicContent(page, "/en/events", page.getByRole("heading", { name: eventTitle }));
-  const eventCard = page.locator("article.card").filter({ hasText: eventTitle });
+  const eventCard = page.locator("article.public-event-row").filter({ hasText: eventTitle });
   await expect(eventCard.getByRole("img", { name: englishAlt })).toBeVisible();
   await eventCard.getByRole("link", { name: "View event details" }).click();
   await expect(page.getByRole("img", { name: englishAlt })).toBeVisible();
@@ -146,7 +148,9 @@ test("admin uploads, uses, and protects a bilingual cover image", async ({ page 
     "/am/events",
     page.getByRole("heading", { name: amharicEventTitle }),
   );
-  const amharicEventCard = page.locator("article.card").filter({ hasText: amharicEventTitle });
+  const amharicEventCard = page
+    .locator("article.public-event-row")
+    .filter({ hasText: amharicEventTitle });
   await expect(amharicEventCard.getByRole("img", { name: amharicAlt })).toBeVisible();
   await amharicEventCard.getByRole("link", { name: "የዝግጅቱን ዝርዝር ይመልከቱ" }).click();
   await expect(page.getByRole("img", { name: amharicAlt })).toBeVisible();

@@ -4,6 +4,7 @@ import EventSignup from "@/components/EventSignup";
 import { fetchPublic } from "@/lib/server-api";
 import { formatDate, type EventItem, type PageResponse } from "@/lib/api";
 import { localizedMetadata } from "@/lib/metadata";
+import PublicMediaImage from "@/components/PublicMediaImage";
 
 export const revalidate = 60;
 type Props = { params: Promise<{ locale: "en" | "am" }>; searchParams: Promise<{ page?: string }> };
@@ -49,6 +50,11 @@ export default async function EventsPage({ params, searchParams }: Props) {
                   <time dateTime={event.event_date}>
                     {formatDate(event.event_date, true, locale)}
                   </time>
+                  <PublicMediaImage
+                    mediaID={event.cover_media_id}
+                    locale={locale}
+                    className="public-event-row-media"
+                  />
                   <div className="public-event-copy">
                     <h2>
                       <Link href={`/events/${event.id}`}>{event.title}</Link>
@@ -57,6 +63,9 @@ export default async function EventsPage({ params, searchParams }: Props) {
                     {event.location && <p>{event.location}</p>}
                   </div>
                   <div className="public-event-action">
+                    <Link className="text-link" href={`/events/${event.id}`}>
+                      {t("details")}
+                    </Link>
                     <EventSignup event={event} />
                   </div>
                 </article>

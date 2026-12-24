@@ -209,7 +209,9 @@ test("volunteer sees localized profile, application, and event signup on Amharic
   await expect(page.getByRole("heading", { name: am.dashboard.profile })).toBeVisible();
   await page.goto("/am/volunteer");
   await expect(page.getByText(new RegExp(am.volunteer.role.replace("{role}", ".*")))).toBeVisible();
-  const event = page.locator("article.card").filter({ hasText: `የምዝገባ ዝግጅት ${suffix}` });
+  const event = page
+    .locator("article.public-event-row")
+    .filter({ hasText: `የምዝገባ ዝግጅት ${suffix}` });
   await waitForPublicContent(page, "/am/events", event);
   await event.getByRole("button", { name: am.events.signup }).click();
   await expect(event.getByRole("button", { name: am.events.cancel })).toBeVisible();
