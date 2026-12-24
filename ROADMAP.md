@@ -16,6 +16,9 @@
 - **Auth restyle:** Login and registration now use one narrow, plain auth column with clear labels, problem-near errors, and prominent login/register links.
 - **Auth verification:** ESLint, TypeScript, i18n, format, and 7 unit tests pass; Next.js compiled and generated routes before stopping on the repository security-version gate.
 - **Auth next step:** Resolve the Next.js/SWC upgrade environment, then run auth E2E and 360px overflow checks.
+- **Dashboard redesign:** Sidebar navigation is grouped by Content, Website, People, and Help with existing role visibility; overview now prioritizes attention, quick actions, and activity.
+- **Dashboard verification:** ESLint, TypeScript, i18n, format, unit tests, and a 49-route build pass compilation/generation. Full Playwright could not run locally without the Compose server and CI credentials.
+- **Dashboard next step:** Start the Compose stack and set admin credentials, then run the 20-test Playwright suite and address environment-specific failures.
 
 **Rhythm:** each phase = 1–3 focused sessions (≈2–4 h each) with Gemini. Finish a phase's _Exit criteria_ before starting the next. Total ≈ 3–4 weeks part-time.
 **Minimum credible version** if time is short: Phases 0 → 1 → 2 (CRUD only) → 4 (public pages + fix styling) → 5 (CI + core tests) → 6 → 8. Phases 3 and 7 are what push it from "good" to "senior".

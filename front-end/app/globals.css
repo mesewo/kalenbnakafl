@@ -785,6 +785,22 @@ button {
   background: var(--surface);
   box-shadow: none;
 }
+.dashboard-side-overview,
+.dashboard-nav-group {
+  display: grid;
+  gap: 0.15rem;
+}
+.dashboard-nav-group {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+.dashboard-nav-group-label {
+  padding: 0.25rem 0.8rem 0.3rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
 .dashboard-side a,
 .dashboard-nav-link {
   position: relative;
@@ -832,6 +848,18 @@ button {
 .dashboard-main {
   min-width: 0;
   animation: fade-up 320ms var(--ease-gentle) both;
+}
+.dashboard-main > * {
+  min-width: 0;
+}
+.dashboard-main .dashboard-title {
+  margin-bottom: 1.25rem;
+}
+.dashboard-main .form-card,
+.dashboard-main .card,
+.dashboard-main [class*="settings"],
+.dashboard-main [class*="editor"] {
+  border-radius: 10px;
 }
 .dashboard-title {
   display: flex;
@@ -1205,7 +1233,7 @@ button {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 10px;
   background: var(--surface);
 }
 .data-table {
@@ -1222,9 +1250,22 @@ button {
 }
 .data-table th {
   color: var(--muted);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.dashboard-main .form-card,
+.dashboard-main form:not(.auth-card form) {
+  max-width: 100%;
+}
+.dashboard-main .form-card {
+  padding: 1.25rem;
+}
+.dashboard-main .field {
+  margin-bottom: 0.85rem;
+}
+.dashboard-main .modal,
+.dashboard-main [role="dialog"] {
+  border-radius: 10px;
 }
 .data-table-sort {
   padding: 0;
@@ -1614,6 +1655,16 @@ html[lang="am"] .dashboard-shell h3 {
     border-radius: 10px;
     background: var(--surface);
     box-shadow: none;
+  }
+  .dashboard-mobile-drawer .dashboard-nav-group {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .dashboard-mobile-drawer .dashboard-nav-group-label {
+    padding: 0.55rem 0.8rem 0.15rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
   }
   .dashboard-mobile-drawer a,
   .dashboard-mobile-drawer .dashboard-nav-link {
