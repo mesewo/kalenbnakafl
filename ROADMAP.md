@@ -19,6 +19,9 @@
 - **Dashboard redesign:** Sidebar navigation is grouped by Content, Website, People, and Help with existing role visibility; overview now prioritizes attention, quick actions, and activity.
 - **Dashboard verification:** ESLint, TypeScript, i18n, format, unit tests, and a 49-route build pass compilation/generation. Full Playwright could not run locally without the Compose server and CI credentials.
 - **Dashboard next step:** Start the Compose stack and set admin credentials, then run the 20-test Playwright suite and address environment-specific failures.
+- **Whole redesign review:** Removed unused legacy home-hero, stats-band, page-hero, and removed-dashboard-introduction CSS; static lint/type/format/i18n checks pass.
+- **Whole redesign verification:** Docker Desktop/Linux engine and Next.js security/SWC tooling blocked local app startup and visual Playwright runs; Playwright reached the suite but pages were unavailable and CI credentials were unset.
+- **Whole redesign next step:** Restore Docker Desktop/SWC, start the stack with credentials, and complete 360px/1280px light/dark English/Amharic visual review plus all 20 E2E tests.
 
 **Rhythm:** each phase = 1–3 focused sessions (≈2–4 h each) with Gemini. Finish a phase's _Exit criteria_ before starting the next. Total ≈ 3–4 weeks part-time.
 **Minimum credible version** if time is short: Phases 0 → 1 → 2 (CRUD only) → 4 (public pages + fix styling) → 5 (CI + core tests) → 6 → 8. Phases 3 and 7 are what push it from "good" to "senior".
