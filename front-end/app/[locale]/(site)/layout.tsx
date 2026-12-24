@@ -5,7 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { routing } from "@/i18n/routing";
 import { fetchOptionalSiteContent } from "@/lib/site-content";
-import type { SiteSettings } from "@/lib/api";
+import type { SiteBlock, SiteSettings } from "@/lib/api";
+import { getSiteBlockText } from "@/lib/site-block-catalog";
 
 export default async function SiteLayout({
   children,
@@ -17,8 +18,9 @@ export default async function SiteLayout({
   const { locale: requestedLocale } = await params;
   if (!hasLocale(routing.locales, requestedLocale)) notFound();
   const locale = requestedLocale;
-  const [settings, common] = await Promise.all([
+  const [settings, blocks, common] = await Promise.all([
     fetchOptionalSiteContent<SiteSettings>("/site/settings", locale),
+    fetchOptionalSiteContent<{ items: SiteBlock[] }>("/site/blocks?page=contact", locale),
     getTranslations({ locale, namespace: "common" }),
   ]);
   const brand = {
@@ -26,11 +28,16 @@ export default async function SiteLayout({
     siteName: settings?.site_name || common("brand"),
     tagline: settings?.tagline || common("community"),
   };
+  const contact = {
+    emailAddress: getSiteBlockText(blocks?.items, "email_address", "hello@kalenbnakafl.org"),
+    phone: getSiteBlockText(blocks?.items, "phone", ""),
+    address: getSiteBlockText(blocks?.items, "address", ""),
+  };
   return (
     <>
       <Navbar {...brand} />
       {children}
-      <Footer {...brand} />
+      <Footer {...brand} {...contact} />
     </>
   );
 }

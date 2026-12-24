@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Noto_Sans, Noto_Sans_Ethiopic, Noto_Serif, Noto_Serif_Ethiopic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,6 +12,30 @@ import type { SiteSettings } from "@/lib/api";
 import "../globals.css";
 
 type Locale = "en" | "am";
+
+const notoSans = Noto_Sans({
+  subsets: ["latin"],
+  variable: "--font-noto-sans-loaded",
+  display: "swap",
+});
+
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-noto-sans-ethiopic-loaded",
+  display: "swap",
+});
+
+const notoSerif = Noto_Serif({
+  subsets: ["latin"],
+  variable: "--font-noto-serif-loaded",
+  display: "swap",
+});
+
+const notoSerifEthiopic = Noto_Serif_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-noto-serif-ethiopic-loaded",
+  display: "swap",
+});
 
 export async function generateMetadata({
   params,
@@ -68,7 +93,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   return (
-    <html lang={locale}>
+    <html
+      lang={locale}
+      className={`${notoSans.variable} ${notoSansEthiopic.variable} ${notoSerif.variable} ${notoSerifEthiopic.variable}`}
+    >
       <body>
         <NextIntlClientProvider messages={messages}>
           <DashboardProviders>

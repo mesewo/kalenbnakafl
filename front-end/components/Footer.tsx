@@ -9,15 +9,23 @@ export default function Footer({
   logoUrl,
   siteName,
   tagline,
+  emailAddress,
+  phone,
+  address,
 }: {
   logoUrl: string | null;
   siteName: string;
   tagline: string;
+  emailAddress?: string;
+  phone?: string;
+  address?: string;
 }) {
   const t = useTranslations("footer");
   const common = useTranslations("common");
   const [logoFailed, setLogoFailed] = useState(false);
   const effectiveLogoUrl = logoUrl && !logoFailed ? logoUrl : "/kalenbnakafl-logo.jpg";
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailAddress || "");
+  const validPhone = /^\+?[0-9][0-9 .()\-]{5,24}$/.test(phone || "");
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -56,8 +64,22 @@ export default function Footer({
           <h3>{t("connect")}</h3>
           <div className="footer-links">
             <Link href="/contact">{t("send")}</Link>
-            <a href="mailto:hello@kalenbnakafl.org">{t("email")}</a>
-            <span>{t("respond")}</span>
+            {emailAddress ? (
+              validEmail ? (
+                <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+              ) : (
+                <span>{emailAddress}</span>
+              )
+            ) : (
+              <a href={`mailto:${t("email")}`}>{t("email")}</a>
+            )}
+            {phone &&
+              (validPhone ? (
+                <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
+              ) : (
+                <span>{phone}</span>
+              ))}
+            <address>{address ? `${address}, ${t("location")}` : t("location")}</address>
           </div>
         </div>
       </div>

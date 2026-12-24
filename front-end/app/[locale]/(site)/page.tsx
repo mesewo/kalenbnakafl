@@ -137,7 +137,7 @@ export default async function HomePage({ params }: Props) {
                   <h3>{event.title}</h3>
                   {event.fallback && <small>{common("fallback")}</small>}
                   <p>{excerpt(event.description, 130)}</p>
-                  <Link className="btn btn-sun btn-small" href="/contact">
+                  <Link className="btn btn-highlight btn-small" href="/contact">
                     {t("ask")}
                   </Link>
                 </article>

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 
 const links = [
@@ -12,7 +12,6 @@ const links = [
   ["/about", "about"],
   ["/events", "events"],
   ["/blog", "news"],
-  ["/volunteer", "volunteer"],
   ["/contact", "contact"],
 ] as const;
 
@@ -32,10 +31,27 @@ export default function Navbar({
   const { user, logout, isLoading } = useAuth();
   const [open, setOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const effectiveLogoUrl = logoUrl && !logoFailed ? logoUrl : "/kalenbnakafl-logo.jpg";
+
+  useEffect(() => {
+    if (!open) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+  }
+
   function handleLogout() {
     logout();
-    setOpen(false);
+    closeMenu();
     router.push("/");
   }
   const langButton = <LanguageSwitcher />;
@@ -75,29 +91,32 @@ export default function Navbar({
             ))}
           </nav>
           <div className="nav-actions">
+            <Link href="/volunteer" className="btn btn-primary nav-volunteer">
+              {t("volunteer")}
+            </Link>
             {!isLoading &&
               (user ? (
                 <>
                   <span className="meta">
                     {nav("hello", { name: user.name?.split(" ")[0] || "" })}
                   </span>
-                  <Link href="/dashboard" className="btn btn-primary btn-small">
+                  <Link href="/dashboard" className="btn btn-outline btn-small nav-quiet">
                     {t("dashboard")}
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="btn btn-outline btn-small"
+                    className="btn btn-outline btn-small nav-quiet"
                   >
                     {t("logout")}
                   </button>
                 </>
               ) : (
                 <>
-                  <Link href="/auth/login" className="btn btn-outline btn-small">
+                  <Link href="/auth/login" className="btn btn-outline btn-small nav-quiet">
                     {t("login")}
                   </Link>
-                  <Link href="/auth/register" className="btn btn-sun btn-small">
+                  <Link href="/auth/register" className="btn btn-outline btn-small nav-quiet">
                     {t("register")}
                   </Link>
                 </>
@@ -106,6 +125,7 @@ export default function Navbar({
             {langButton}
           </div>
           <button
+            ref={menuButtonRef}
             className="nav-menu"
             type="button"
             aria-expanded={open}
@@ -128,6 +148,13 @@ export default function Navbar({
                 {t(key)}
               </Link>
             ))}
+            <Link
+              href="/volunteer"
+              className="btn btn-primary mobile-volunteer"
+              onClick={closeMenu}
+            >
+              {t("volunteer")}
+            </Link>
             {user ? (
               <>
                 <Link href="/dashboard" onClick={() => setOpen(false)}>
